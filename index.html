@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Волчок: раскрутим твои вещи!</title>
+
+    <style>
+        body {
+            color: rgb(20, 20, 20);
+            background-color: rgba(248, 247, 247, 0.856);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .pairs-header {
+            text-align: left;
+            font-size: 18px;
+            grid-column-start: 1;
+            grid-column-end: 4;
+            margin-bottom: -16px;
+        }
+
+        .growing-pairs-header {
+            text-align: left;
+            font-size: 18px;
+            grid-column-start: 1;
+            grid-column-end: 2;
+            margin-bottom: -16px;
+        }
+
+        .positions-header {
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .pair-flex {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 400px;
+        }
+
+        .grid {
+            width: 32%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-gap: 16px;
+        }
+
+        .growing-pairs-grid {
+            width: 20%;
+            /* margin: 0 auto; */
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-gap: 16px;
+        }
+
+        .flex {
+           display: flex;
+           justify-content: flex-start;
+           flex-direction: row;
+           align-items: flex-start;
+           gap: 16px;
+           margin: 20px 0;
+           flex-wrap: wrap;
+        }
+
+        .fix {
+            position: fixed;
+            right: 0;
+            top: 0;
+        }
+
+        .fix__btn {
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .pair-card {
+            box-shadow: 0 0 5px gray;
+            display: inline-block;
+            border-radius: 15px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .pair-card__title {
+            font-size: 24px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 12px;
+        }
+
+        .pair-card__price {
+            font-size: 20px;
+            color:rgb(48, 47, 47);
+            margin-bottom: 6px;
+        }
+
+        .pair-card__change {
+            font-size: 16px;
+            color:rgb(48, 47, 47);
+        }
+
+        .hot-label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: red;
+            color: white;
+            padding: 4px 8px;
+            font-size: 14px;
+            border-radius: 0 15px 0 10px;
+        }
+
+        .position-card {
+            box-shadow: 0 0 5px gray;
+            display: inline-block;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .position-card__title {
+            font-size: 22px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 8px;
+        }
+
+        .position-card__type {
+            font-size: 20px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 8px;
+        }
+
+        .position-card__amount {
+            font-size: 20px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 8px;
+        }
+
+        .position-card__price {
+            font-size: 20px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 20px;
+        }
+
+        .fix__title {
+            font-size: 18px;
+            color:rgb(37, 37, 37);
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        button[data-action="add"] {
+            height: 60px;
+            min-width: 180px;
+            padding: 0 24px;
+            font-size: 18px;
+            border-radius: 12px;
+        }
+
+        .flex button[data-action="add"] {
+            align-self: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Сайт объявлений «Волчок»</h1>
+    </header>
+
+    <div class="fix__btn">
+        <button>Недвижимость</button>
+        <button>Авто</button>
+        <button>Спорт</button>
+        <button>Электроника</button>
+        <button>Одежда</button>
+    </div>
+
+    <div class="pair-flex">
+        <div class="grid">
+            <div class="pairs-header">
+                <h2>Популярные объявления</h2>
+            </div>
+
+            <div class="pair-card">
+                <div class="hot-label">УФ!</div>
+                <div class="pair-card__title">iPhone 13, 128GB</div>
+                <div class="pair-card__price">49 990 Р</div>
+                <div class="pair-card__change">Скидка -5%</div>
+                <div class="pair-card__change">Сегодня</div>
+            </div>
+
+            <div class="pair-card">
+                <div class="pair-card__title">Сдам 1-к квартиру</div>
+                <div class="pair-card__price">35 000 Р/мес</div>
+                <div class="pair-card__change">Без комиссии</div>
+                <div class="pair-card__change">Рядом метро и школа</div>
+            </div>
+
+            <div class="pair-card">
+                <div class="hot-label">УФ!</div>
+                <div class="pair-card__title">PlayStation 5</div>
+                <div class="pair-card__price">58 000 Р</div>
+                <div class="pair-card__change">Комплект и гарантия</div>
+                <div class="pair-card__change">Пара дисков в обмен на отзыв</div>
+            </div>
+
+            <div class="pair-card">
+                <div class="pair-card__title">Ноутбук для учёбы</div>
+                <div class="pair-card__price">27 900 Р</div>
+                <div class="pair-card__change">Есть доставка</div>
+                <div class="pair-card__change">Обслужен</div>
+            </div>
+
+            <div class="pair-card">
+                <div class="pair-card__title">Коляска 2в1</div>
+                <div class="pair-card__price">12 500 Р</div>
+                <div class="pair-card__change">Состояние: отличное</div>
+            </div>
+
+            <div class="pair-card">
+                <div class="hot-label">УФ!</div>
+                <div class="pair-card__title">Велосипед горный</div>
+                <div class="pair-card__price">19 990 Р</div>
+                <div class="pair-card__change">Самовывоз</div>
+                <div class="pair-card__change">Сегодня</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="positions-header">
+        <h2>Ваши объявления</h2>
+    </div>
+
+    <div data-container="1" class="flex">
+        <div class="position-card">
+            <div class="position-card__title">Объявление: iPhone 13, 128GB</div>
+            <div class="position-card__type">Статус: АКТИВНО</div>
+            <div class="position-card__amount">Просмотров: 214</div>
+            <div class="position-card__price">Цена: 29 990 Р</div>
+        </div>
+
+         <div class="position-card">
+            <div class="position-card__title">Объявление: Сдам 1-к квартиру</div>
+            <div class="position-card__type">Статус: АКТИВНО</div>
+            <div class="position-card__amount">Сообщений: 7</div>
+            <div class="position-card__price">Цена: 35 000 Р/мес</div>
+        </div>
+
+         <div class="position-card">
+            <div class="position-card__title">Объявление: Велосипед горный</div>
+            <div class="position-card__type">Статус: НА РАССМОТРЕНИИ</div>
+            <div class="position-card__amount">Просмотров: 0</div>
+            <div class="position-card__price">Цена: 19 990 Р</div>
+        </div>
+
+        <button data-action="add" data-target="1">Добавить</button>
+    </div>
+
+    <div class="fix">
+        <div class="fix__title">
+            <h2>Возможно, вы искали</h2>
+        </div>
+
+        <div class="position-card">
+            <div class="position-card__title">ДПКВ для Hyundai Elantra</div>
+            <div class="position-card__price">700 Р</div>
+            <div class="pair-card__change">Новый с завода</div>
+        </div>
+    </div>
+
+    <footer>
+        <a href="/123">Скоро...</a>
+    </footer>
+
+    <script>
+        const containers = document.querySelectorAll('[data-container]')
+        containers.forEach((container, index) =>
+        {
+            container.addEventListener('click', function (e)
+            {
+                const addbtn = e.target.closest('[data-action="add"]');
+                if (addbtn)
+                {
+                    const cardCount = container.querySelectorAll('.position-card').length + 1
+                    const el = document.createElement('div')
+                    el.className = "position-card"
+                    el.innerHTML =`   
+                        <div class="position-card__title">Объявление: Новое объявление</div>
+                        <div class="position-card__type">Статус: ЧЕРНОВИК</div>
+                        <div class="position-card__amount">Просмотров: --</div>
+                        <div class="position-card__price">Цена: --</div>
+                    `
+                    container.insertBefore(el, addbtn)
+                }
+            })
+        })
+    </script>
+</body>
+</html>
