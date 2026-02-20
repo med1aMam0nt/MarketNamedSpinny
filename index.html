@@ -167,7 +167,7 @@
             border-radius: 12px;
         }
 
-        .flex button[data-action="add"] {
+        [data-container] button[data-action="add"] {
             align-self: center;
         }
     </style>
@@ -242,21 +242,21 @@
     </div>
 
     <div data-container="1" class="flex">
-        <div class="position-card">
+        <div data-card class="position-card">
             <div class="position-card__title">Объявление: iPhone 13, 128GB</div>
             <div class="position-card__type">Статус: АКТИВНО</div>
             <div class="position-card__amount">Просмотров: 214</div>
             <div class="position-card__price">Цена: 29 990 Р</div>
         </div>
 
-         <div class="position-card">
+         <div data-card class="position-card">
             <div class="position-card__title">Объявление: Сдам 1-к квартиру</div>
             <div class="position-card__type">Статус: АКТИВНО</div>
             <div class="position-card__amount">Сообщений: 7</div>
             <div class="position-card__price">Цена: 35 000 Р/мес</div>
         </div>
 
-         <div class="position-card">
+         <div data-card class="position-card">
             <div class="position-card__title">Объявление: Велосипед горный</div>
             <div class="position-card__type">Статус: НА РАССМОТРЕНИИ</div>
             <div class="position-card__amount">Просмотров: 0</div>
@@ -291,8 +291,9 @@
                 const addbtn = e.target.closest('[data-action="add"]');
                 if (addbtn)
                 {
-                    const cardCount = container.querySelectorAll('.position-card').length + 1
+                    const cardCount = container.querySelectorAll('[data-card]').length + 1
                     const el = document.createElement('div')
+                    el.setAttribute('data-card', '')
                     el.className = "position-card"
                     el.innerHTML =`   
                         <div class="position-card__title">Объявление: Новое объявление</div>
